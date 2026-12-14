@@ -9,6 +9,7 @@ import java.time.Duration;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.Alert;
