@@ -1,12 +1,20 @@
 <suite name="Adactin Suite">
-  <test name="Smoke Tests">
+
+  <test name="Booking Flow - Regression">
     <groups>
       <run>
-        <include name="smoke"/>
+        <include name="regression"/>
       </run>
     </groups>
     <classes>
       <class name="org.test.GetOrderId"/>
     </classes>
   </test>
+
+  <test name="Login Data Tests">
+    <classes>
+      <class name="org.test.LoginDataPro"/>
+    </classes>
+  </test>
+
 </suite>
