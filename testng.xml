@@ -1,0 +1,12 @@
+<suite name="Adactin Suite">
+  <test name="Smoke Tests">
+    <groups>
+      <run>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="org.test.GetOrderId"/>
+    </classes>
+  </test>
+</suite>

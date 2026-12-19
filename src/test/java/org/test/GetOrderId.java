@@ -16,7 +16,7 @@ import pojo.adaction.SelectHotelPojo;
 
 public class GetOrderId extends BaseClass {
 	
-	@BeforeClass
+	@BeforeClass(alwaysRun = true)
 	public void openapp() {
 		OpenChrome();
 		maxWindow();
@@ -24,12 +24,12 @@ public class GetOrderId extends BaseClass {
 		launchurl("https://adactinhotelapp.com/");
 	}
 	
-	@BeforeMethod
+	@BeforeMethod(alwaysRun = true)
 	public void BeforeEach() {
 		System.out.println("---Before Test---");		
 	}
 	
-	@Test(priority = 1)
+	@Test(priority = 1, groups = {"smoke","regression"})
 	public void login() {
 		LoginPojo login = new LoginPojo();
 				PassTheValues(login.getUsername(),"Sathik02");
@@ -41,7 +41,7 @@ public class GetOrderId extends BaseClass {
 				Assert.assertTrue(welcome.contains("Sathik02"));
 	}
 	
-	@Test(priority = 2, dependsOnMethods = "login")
+	@Test(priority = 2, dependsOnMethods = "login",groups = "regression")
 	public void searchhotel() {
 		SearchHotelPojo search1 = new SearchHotelPojo();
 		DropDownSelectText(search1.getLocation(),"Sydney");
@@ -54,7 +54,7 @@ public class GetOrderId extends BaseClass {
 		ButtonClick(search1.getSearch());
 	}
 	
-	@Test(priority = 3, dependsOnMethods = "searchhotel")
+	@Test(priority = 3, dependsOnMethods = "searchhotel",groups = "regression")
 	
 	public void selecthotel() {
 		SelectHotelPojo select = new SelectHotelPojo();
@@ -65,7 +65,7 @@ public class GetOrderId extends BaseClass {
 				Assert.assertTrue(book.getNameshow().isDisplayed());
 	}
 	
-	@Test(priority = 4, dependsOnMethods ="selecthotel")
+	@Test(priority = 4, dependsOnMethods ="selecthotel",groups = "regression")
 	public void booknow() {
 		BookNowPojo book = new BookNowPojo();
 		PassTheValues(book.getFirstname(),"Mohamad");
@@ -82,7 +82,7 @@ public class GetOrderId extends BaseClass {
 		Assert.assertTrue(conform.getTitle().isDisplayed());
 
 }
-	@Test(priority = 5, dependsOnMethods = "booknow")
+	@Test(priority = 5, dependsOnMethods = "booknow",groups = "regression")
 	
 	public void OderId() {
 		ConformBookPojo conform = new ConformBookPojo();
@@ -91,12 +91,12 @@ public class GetOrderId extends BaseClass {
 		Assert.assertFalse(orderno.isEmpty());
 	}
 	
-	@AfterMethod
+	@AfterMethod(alwaysRun = true)
 	public void AfterEach() {
 		System.out.println("---After Test---");
 	}
 	
-	@AfterClass
+	@AfterClass(alwaysRun = true)
 	public void close() {
 		driver.close();
 	}
